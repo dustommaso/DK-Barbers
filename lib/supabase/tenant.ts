@@ -27,9 +27,9 @@ export async function getCurrentTenant() {
 
 /**
  * Get the database schema for the current deployment
- * Set via DATABASE_SCHEMA environment variable
+ * Set via DATABASE_SCHEMA environment variable (e.g., 'dk_barbers' or 'buska_beauty')
  */
-export function getDatabaseSchema(): string {
+export async function getDatabaseSchema(): Promise<string> {
   return process.env.DATABASE_SCHEMA || 'dk_barbers'
 }
 
@@ -194,7 +194,7 @@ export async function getTenantTableName(tableName: string, tenantId?: string): 
     .eq('id', tenantId)
     .single()
 
-  const schema = tenant?.database_schema || getDatabaseSchema()
+  const schema = tenant?.database_schema || await getDatabaseSchema()
   
   // Per views nello schema public usiamo il prefixing
   if (schema === 'dk_barbers') {

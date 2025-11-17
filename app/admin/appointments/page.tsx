@@ -4,13 +4,12 @@ import { AppointmentsList } from "@/components/appointments-list";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Calendar, Clock, CheckCircle2, XCircle, Plus } from 'lucide-react';
 import { AppointmentsManager } from "@/components/appointments-manager";
-import { getTables } from "@/lib/supabase/tables";
+import { TABLES } from "@/lib/supabase/tables";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 export default async function AppointmentsPage() {
   const supabase = await createClient();
-  const TABLES = await getTables();
   
   const { data: rawAppointments } = await supabase
     .from(TABLES.APPOINTMENTS)

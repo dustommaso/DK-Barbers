@@ -4,11 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Plus } from 'lucide-react';
 import Link from "next/link";
 import { ServicesList } from "@/components/services-list";
-import { getTables } from "@/lib/supabase/tables";
+import { TABLES } from "@/lib/supabase/tables";
 
 export default async function ServicesPage() {
   const supabase = await createClient();
-  const TABLES = await getTables();
   
   const { data: services, error } = await supabase
     .from(TABLES.SERVICES)

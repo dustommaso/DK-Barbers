@@ -1,19 +1,18 @@
 import { createClient } from "@/lib/supabase/server";
 import { BookingFlow } from "@/components/booking-flow";
-import { getTables } from "@/lib/supabase/tables";
+import { TABLES } from "@/lib/supabase/tables";
 
 export default async function BookingPage() {
   const supabase = await createClient();
-  const tables = await getTables();
 
   const [servicesResult, operatorsResult] = await Promise.all([
     supabase
-      .from(tables.SERVICES)
+      .from(TABLES.SERVICES)
       .select("*")
       .eq("is_active", true)
       .order("name"),
     supabase
-      .from(tables.OPERATORS)
+      .from(TABLES.OPERATORS)
       .select("*")
       .eq("is_active", true)
       .order("name"),

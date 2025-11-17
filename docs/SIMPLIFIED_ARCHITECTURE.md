@@ -52,12 +52,14 @@ DATABASE_SCHEMA=buska_beauty
 
 I seguenti file non sono più necessari:
 - `hooks/use-tenant-tables.ts`
+- `lib/supabase/use-tables.ts`
 - `components/tenant-switcher.tsx`
 - `app/api/switch-tenant/route.ts`
 - `app/api/current-tenant/route.ts`
 - Tutto `app/super-admin/*`
 - `components/super-admin-tenant-form.tsx`
 - `lib/supabase/tenant-aware.ts`
+- `docs/TENANT_TABLES_MIGRATION.md`
 
 ## File Semplificati
 

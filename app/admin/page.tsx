@@ -4,17 +4,13 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Users, Scissors, Calendar, Settings } from 'lucide-react';
 import { CalendarView } from "@/components/calendar-view";
-import { getTables } from "@/lib/supabase/tables";
+import { TABLES } from "@/lib/supabase/tables";
 
 export default async function AdminPage() {
   const supabase = await createClient();
   
-  const tables = await getTables();
-  
-  console.log('[v0] Admin dashboard using tables:', tables.APPOINTMENTS);
-  
   const { data: appointments } = await supabase
-    .from(tables.APPOINTMENTS)
+    .from(TABLES.APPOINTMENTS)
     .select('*')
     .order("appointment_date", { ascending: true })
     .order("appointment_time", { ascending: true });
@@ -24,9 +20,9 @@ export default async function AdminPage() {
   const serviceIds = [...new Set(appointments?.map(a => a.service_id).filter(Boolean))];
 
   const [{ data: profiles }, { data: operators }, { data: services }] = await Promise.all([
-    supabase.from(tables.PROFILES).select('id, full_name, email, phone').in('id', userIds),
-    supabase.from(tables.OPERATORS).select('id, name').in('id', operatorIds),
-    supabase.from(tables.SERVICES).select('id, name, duration, price').in('id', serviceIds),
+    supabase.from(TABLES.PROFILES).select('id, full_name, email, phone').in('id', userIds),
+    supabase.from(TABLES.OPERATORS).select('id, name').in('id', operatorIds),
+    supabase.from(TABLES.SERVICES).select('id, name, duration, price').in('id', serviceIds),
   ]);
 
   const profileMap = new Map(profiles?.map(p => [p.id, p]) || []);
